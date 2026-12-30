@@ -14,6 +14,9 @@
          (extracted from the SDK source headers), Apache-2.0 notice/text for the
          ModelContextProtocol NuGet package, and .NET runtime components note.
       5. Removes debug symbols from the package (not distributed).
+      6. Optional deploy: copies the package to the path given via -DeployTo or
+         the EVERYTHING_MCP_DEPLOY_TO environment variable. The deploy path is
+         never stored in the repository.
 
     Fallbacks: -SkipSdkDownload (or no network without cache) uses the vendored
     sdk\dll\Everything64.dll when present; otherwise the script fails loudly.
@@ -21,11 +24,13 @@
 .EXAMPLE
     .\build.ps1
     .\build.ps1 -Configuration Release -OutputPath .\artifacts\publish
+    .\build.ps1 -DeployTo "C:\ruta\a\tu\carpeta"
 #>
 param(
     [ValidateSet('Debug', 'Release')]
     [string]$Configuration = 'Release',
     [string]$OutputPath = '',
+    [string]$DeployTo = '',
     [switch]$SkipSdkDownload
 )
 
@@ -60,6 +65,15 @@ if ((Test-Path $sdkZip) -and -not (Test-Path $officialDll)) {
 }
 
 # --- 2. Publish (NativeAOT win-x64) ---------------------------------------------
+# The ILCompiler native link step locates the VC toolchain through vswhere; make
+# sure it is resolvable even when the Visual Studio Installer directory is not on
+# PATH (standard location, discovered via environment variables — no hardcoded paths).
+if (-not (Get-Command vswhere.exe -ErrorAction SilentlyContinue)) {
+    $installerDir = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer'
+    if (Test-Path (Join-Path $installerDir 'vswhere.exe')) {
+        $env:Path = "$installerDir;$env:Path"
+    }
+}
 
 $project = Join-Path $root 'src\EverythingMcp.Server\EverythingMcp.Server.csproj'
 dotnet publish $project -c $Configuration -o $OutputPath
@@ -138,5 +152,22 @@ $lines.Add('https://licenses.nuget.org/MIT')
 # --- 5. Strip debug symbols (not distributed) ------------------------------------
 
 Get-ChildItem $OutputPath -Filter '*.pdb' -ErrorAction SilentlyContinue | Remove-Item -Force
+
+# --- 6. Optional deploy ------------------------------------------------------------
+# The deploy path is NEVER stored in the repository: pass it per run via -DeployTo
+# or the EVERYTHING_MCP_DEPLOY_TO environment variable.
+
+if ([string]::IsNullOrWhiteSpace($DeployTo)) {
+    $DeployTo = $env:EVERYTHING_MCP_DEPLOY_TO
+}
+
+if (-not [string]::IsNullOrWhiteSpace($DeployTo)) {
+    if (-not (Test-Path $DeployTo)) {
+        New-Item -ItemType Directory -Path $DeployTo -Force | Out-Null
+    }
+
+    Copy-Item (Join-Path $OutputPath '*') $DeployTo -Force
+    Write-Host "Package deployed to $DeployTo"
+}
 
 Write-Host "Published to $OutputPath"

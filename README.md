@@ -22,6 +22,18 @@ Servidor **MCP (Model Context Protocol)** para [Everything](https://www.voidtool
 2. Copia el directorio a una ruta estable y **mantén los ficheros juntos** (el ejecutable carga la DLL desde su directorio).
 3. Configura tu cliente MCP (ver abajo).
 
+### Despliegue
+
+La ruta de despliegue **nunca se guarda en el repositorio**: se indica en cada ejecución mediante el parámetro `-DeployTo` o la variable de entorno `EVERYTHING_MCP_DEPLOY_TO`:
+
+```powershell
+.\build.ps1 -DeployTo "C:\ruta\a\tu\carpeta"
+# o bien
+$env:EVERYTHING_MCP_DEPLOY_TO = "C:\ruta\a\tu\carpeta"; .\build.ps1
+```
+
+El paquete completo (exe + `Everything64.dll` + `LICENSES.txt`) se copia al destino indicado (la carpeta se crea si no existe). Cada cliente MCP puede apuntar a su propia copia del paquete en una subcarpeta de tu elección.
+
 ### Compilar desde el código
 
 - Requisitos de build: .NET SDK (verificado con SDK 11 compilando `net10.0`) y MSVC (Visual Studio Build Tools con componentes C++) para NativeAOT.

@@ -8,8 +8,22 @@ artifacts/
 TestResults/
 *.obj
 *.exp
+*.ilk
 *.user
 *.suo
+
+# Ejecutables y binarios compilados (nunca versionar artefactos)
+*.exe
+*.dll
+*.pdb
+
+# Temporales y logs
+*.tmp
+*.temp
+*.log
+*.bak
+*.cache
+~$*
 
 # IDEs / editores
 .vs/
