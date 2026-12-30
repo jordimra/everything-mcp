@@ -30,10 +30,10 @@ Servidor **MCP para Everything (voidtools)**, el buscador de archivos de Windows
 
 - **Runtime del servidor MCP: C# / .NET 10 (LTS)** — aprobado por el usuario el 2026-12-30. Comparativa y consecuencias: `openspec/changes/archive/2026-12-30-select-mcp-server-runtime/design.md`. Capa de integración con Everything vía P/Invoke sobre `sdk/dll/Everything64.dll`; capa MCP con el SDK oficial `ModelContextProtocol`.
 - **Transporte MCP: stdio** — aprobado por el usuario el 2026-12-30. Comparativa y consecuencias: `openspec/changes/archive/2026-12-30-select-mcp-transport/design.md`. Un proceso servidor por cliente; sin red ni auth; stdout reservado al protocolo (logs a stderr); serialización interna de las llamadas al SDK (estado global por proceso).
+- **Empaquetado y detección del SDK** — aprobado por el usuario el 2026-12-30: **C1 como fuente principal** de la DLL (el build descarga el SDK oficial de voidtools; `sdk/dll/` local queda como referencia de desarrollo), **LICENSES.txt** con avisos MIT/NuGet, **detección por sonda IPC del SDK** + best-effort de instalación, **publish win-x64 único** en esta fase. Comparativa: `openspec/changes/archive/2026-12-30-select-sdk-packaging-detection/design.md`. La publish strategy de .NET sigue pendiente.
 
 ## Decisiones pendientes (tramitar vía OpenSpec antes de implementar)
 
-- Empaquetado y distribución de las DLL del SDK (no versionadas) y detección de la instalación de Everything.
 - Versión objetivo de Everything (1.4.x vs 1.5 alpha) y estrategia de compatibilidad.
 - Publish strategy de .NET: framework-dependent vs self-contained vs NativeAOT.
 
@@ -41,6 +41,7 @@ Servidor **MCP para Everything (voidtools)**, el buscador de archivos de Windows
 
 - Recoger las validaciones pendientes de `openspec/changes/archive/2026-12-30-select-mcp-server-runtime/design.md`: emparejamiento de arquitectura proceso/DLL (bitness del IPC), manejo de `EVERYTHING_ERROR_IPC` con mensaje accionable, compatibilidad Everything 1.4 vs 1.5 alpha y empaquetado de las DLL no versionadas.
 - Recoger las validaciones pendientes de `openspec/changes/archive/2026-12-30-select-mcp-transport/design.md`: V1 concurrencia multi-proceso del IPC con Everything, V2 concurrencia in-process (lock/cola de la capa de integración), V3 arranque del ejecutable vs timeout de conexión del cliente, V4 compatibilidad Everything 1.5 alpha.
+- Recoger las validaciones pendientes de `openspec/changes/archive/2026-12-30-select-sdk-packaging-detection/design.md`: P1 bitness mixta x64↔x86, P2 DLL nativa en .NET 10 según publish strategy, P3 URL oficial del SDK (**crítica**: C1 es la fuente principal de la DLL), P4 detección de instalación (procesos/registro/modo servicio), P5 Everything 1.5 alpha.
 
 ## Criterios de diseño acordados
 
