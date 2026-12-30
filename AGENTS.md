@@ -3,7 +3,7 @@
 ## Estado del repositorio
 
 - Proyecto greenfield en fase de **análisis e inicialización**: aún no hay código del servidor ni tests.
-- Esqueleto: `openspec/config.yaml` (schema `spec-driven`, sin reglas personalizadas), `.gitignore` y `sdk/` (ver sección siguiente).
+- Esqueleto: `openspec/config.yaml` (schema `spec-driven`, contexto de decisiones y versionado), `.gitignore` y `sdk/` (ver sección siguiente).
 - OpenSpec CLI disponible; `openspec list` muestra los cambios activos (actualmente ninguno).
 
 ## Propósito del proyecto
@@ -29,10 +29,10 @@ Servidor **MCP para Everything (voidtools)**, el buscador de archivos de Windows
 ## Decisiones aprobadas
 
 - **Runtime del servidor MCP: C# / .NET 10 (LTS)** — aprobado por el usuario el 2026-12-30. Comparativa y consecuencias: `openspec/changes/archive/2026-12-30-select-mcp-server-runtime/design.md`. Capa de integración con Everything vía P/Invoke sobre `sdk/dll/Everything64.dll`; capa MCP con el SDK oficial `ModelContextProtocol`.
+- **Transporte MCP: stdio** — aprobado por el usuario el 2026-12-30. Comparativa y consecuencias: `openspec/changes/archive/2026-12-30-select-mcp-transport/design.md`. Un proceso servidor por cliente; sin red ni auth; stdout reservado al protocolo (logs a stderr); serialización interna de las llamadas al SDK (estado global por proceso).
 
 ## Decisiones pendientes (tramitar vía OpenSpec antes de implementar)
 
-- Transporte MCP (stdio vs HTTP).
 - Empaquetado y distribución de las DLL del SDK (no versionadas) y detección de la instalación de Everything.
 - Versión objetivo de Everything (1.4.x vs 1.5 alpha) y estrategia de compatibilidad.
 - Publish strategy de .NET: framework-dependent vs self-contained vs NativeAOT.
@@ -40,6 +40,7 @@ Servidor **MCP para Everything (voidtools)**, el buscador de archivos de Windows
 ## Para el próximo change (implementación)
 
 - Recoger las validaciones pendientes de `openspec/changes/archive/2026-12-30-select-mcp-server-runtime/design.md`: emparejamiento de arquitectura proceso/DLL (bitness del IPC), manejo de `EVERYTHING_ERROR_IPC` con mensaje accionable, compatibilidad Everything 1.4 vs 1.5 alpha y empaquetado de las DLL no versionadas.
+- Recoger las validaciones pendientes de `openspec/changes/archive/2026-12-30-select-mcp-transport/design.md`: V1 concurrencia multi-proceso del IPC con Everything, V2 concurrencia in-process (lock/cola de la capa de integración), V3 arranque del ejecutable vs timeout de conexión del cliente, V4 compatibilidad Everything 1.5 alpha.
 
 ## Criterios de diseño acordados
 
@@ -48,3 +49,9 @@ Servidor **MCP para Everything (voidtools)**, el buscador de archivos de Windows
 - Separar la lógica de integración con Everything de la implementación del protocolo MCP.
 - Herramientas fáciles de usar para un agente de IA: simples, predecibles y eficientes.
 - **Prohibido** implementar operaciones destructivas sobre archivos.
+
+## Directivas padre y git
+
+- **Directivas padre obligatorias**: `B:\proyectos\programar\Asistido\AGENTS.md`. No se inyectan automáticamente en este repo: leerlas al inicio de cada sesión. Reglas clave: documentos en castellano, **código fuente en inglés**, UTF-8 sin BOM, `version`/`build` en `openspec/config.yaml` y **commit git obligatorio al terminar cada `openspec-apply` o `openspec-archive`**.
+- Conventional commits en ASCII (ej. `chore: ...`, `docs: ...`, `feat: ...`).
+- `sdk/` no se versiona (ver sección de integración); no usar `git add -f` sobre ella.

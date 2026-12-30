@@ -1,4 +1,6 @@
 schema: spec-driven
+version: 0.0.3
+build: 20261230111631
 
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
@@ -7,6 +9,8 @@ schema: spec-driven
 context: |
   Runtime aprobado (2026-12-30): C# / .NET 10 LTS para el servidor MCP de Everything;
   decisión y comparativa en openspec/changes/archive/2026-12-30-select-mcp-server-runtime/design.md.
+  Transporte aprobado (2026-12-30): stdio (un proceso por cliente, sin red, stdout reservado
+  al protocolo); detalle en openspec/changes/archive/2026-12-30-select-mcp-transport/design.md.
   Dependencias aprobadas: SDK de Everything vendorado en sdk/ (no versionado) y SDK MCP
   oficial de C# (ModelContextProtocol). Cualquier otra tecnología requiere proposal previa.
   Prohibidas las operaciones destructivas sobre archivos.
