@@ -1,0 +1,20 @@
+# SDK de Everything vendorado (dependencia local, NO versionada)
+sdk/
+
+# Build y artefactos de .NET / MSBuild
+bin/
+obj/
+artifacts/
+TestResults/
+*.user
+*.suo
+
+# IDEs / editores
+.vs/
+.vscode/
+.idea/
+*.swp
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
