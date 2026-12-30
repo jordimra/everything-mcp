@@ -1,6 +1,6 @@
 schema: spec-driven
 version: 0.0.1
-build: 20261230112806
+build: 20261230113049
 
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
@@ -19,6 +19,9 @@ context: |
   Compatibilidad Everything aprobada (2026-12-30): mínimo 1.4.1, objetivo/recomendada 1.4.1.1032 x64,
   implementación única sobre SDK v2 (estrategia A), >= 1.5 = rechazo informativo, GetTargetMachine
   best-effort en la sonda; detalle en openspec/changes/archive/2026-12-30-select-everything-version-compat/design.md.
+  Publicación aprobada (2026-12-30): NativeAOT win-x64 condicionada a spike V-P1 (plan B: self-contained
+  single-file sin trimming); framework-dependent excluida de distribución; actualización manual;
+  build con SDK 11 local (target net10.0); detalle en openspec/changes/archive/2026-12-30-select-publish-strategy/design.md.
   Prohibidas las operaciones destructivas sobre archivos.
 
 # Per-artifact rules (optional)
