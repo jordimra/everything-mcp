@@ -56,9 +56,9 @@ Las validaciones automáticas quedaron cubiertas por las pruebas y mediciones de
 - Herramientas fáciles de usar para un agente de IA: simples, predecibles y eficientes.
 - **Prohibido** implementar operaciones destructivas sobre archivos.
 
-## Directivas padre y git
+## Git y convenciones del repo
 
-- **Directivas padre obligatorias**: `B:\proyectos\programar\Asistido\AGENTS.md`. No se inyectan automáticamente en este repo: leerlas al inicio de cada sesión. Reglas clave: documentos en castellano, **código fuente en inglés**, UTF-8 sin BOM, `version`/`build` en `openspec/config.yaml` y **commit git obligatorio al terminar cada `openspec-apply` o `openspec-archive`**.
+- Las directivas del workspace se inyectan automáticamente en cada sesión (config OpenCode del directorio superior): no duplicar su contenido en este fichero.
 - Conventional commits en ASCII (ej. `chore: ...`, `docs: ...`, `feat: ...`).
 - `sdk/` no se versiona (ver sección de integración); no usar `git add -f` sobre ella.
 - **Rutas de despliegue: nunca en texto plano en ficheros del repo.** El destino se parameteriza en cada ejecución (`build.ps1 -DeployTo <ruta>` o variable de entorno `EVERYTHING_MCP_DEPLOY_TO`); el usuario decide el destino (subcarpetas por cliente MCP).
