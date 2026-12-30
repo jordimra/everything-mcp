@@ -8,7 +8,7 @@ Decisiones aprobadas que se respetan: C# / .NET 10 LTS, P/Invoke sobre el **SDK 
 
 Verificado en este estudio (SDK vendorado `sdk/` y entorno local):
 
-- **Entorno local**: Everything **1.4.1.1032 (x86)** instalado y en ejecución (`C:\Program Files (x86)\Everything\Everything.exe`).
+- **Entorno local**: Everything **1.4.1.1032 (x86)** instalado y en ejecución (instalación x86 estándar).
 - **Anotaciones de versión en `include/Everything.h`**: un grupo de funciones está anotado `// Everything 1.4.1` (entre ellas `SetSort`, `SetRequestFlags`, todos los metadatos de resultado: extensión, tamaño, fechas, atributos, run count, highlighted, e `IsDBLoaded`); dos funciones requieren `// Everything 1.4.1.859` (`IsFastSort`, `IsFileInfoIndexed`). El resto de la API (búsqueda, flags básicos path/case/wholeword/regex, paginación, consulta, conteos, tipos de resultado, nombre/ruta/full path, versiones, `GetLastError`, reply window) **no lleva anotación**.
 - **Detección de versión**: `Everything_GetMajorVersion/GetMinorVersion/GetRevision/GetBuildNumber` están implementados como comandos IPC (`_Everything_SendAPIDwordCommand` con `EVERYTHING_IPC_GET_MAJOR_VERSION` etc. en `src/Everything.c`, verificado) — **requieren Everything en ejecución**; formato de versión `major.minor.revision.build` (`ipc/everything_ipc.h`).
 - **El SDK vendorado no expone funcionalidad 1.5**: las únicas referencias a 1.5 en `sdk/` son constantes IPC en `everything_ipc.h` (flags `MATCHPREFIX`/`MATCHSUFFIX`/`IGNOREPUNCTUATION`/`IGNOREWHITESPACE` y algunos comandos), no exportadas por el wrapper v2.

@@ -11,7 +11,7 @@ Hechos **verificados** en este estudio:
 - El SDK vendorado (`sdk/`) **no incluye fichero LICENSE standalone**; el texto MIT (David Carpenter) está en las cabeceras de `include/Everything.h` y `src/Everything.c`.
 - Mecanismo IPC del SDK (`ipc/everything_ipc.h`): localización de la app por `FindWindow` con las clases de ventana `"EVERYTHING_TASKBAR_NOTIFICATION"` (`EVERYTHING_IPC_WNDCLASS`) y `"EVERYTHING"` (`EVERYTHING_IPC_SEARCH_CLIENT_WNDCLASS`); sin proceso cliente, las consultas fallan con `EVERYTHING_ERROR_IPC` (código 2, documentado en la cabecera).
 - APIs de diagnóstico disponibles: `Everything_GetMajorVersion/GetMinorVersion/GetBuildNumber`, `Everything_GetLastError`, `Everything_IsDBLoaded`.
-- Entorno local: hay una instalación de Everything **en ejecución**, y la instalación visible es **x86** (`C:\Program Files (x86)\Everything\Everything.exe`, proceso `Everything`). El escenario de bitness mixta (servidor x64 ↔ app 32 bits) es real para este usuario, no hipotético.
+- Entorno local: hay una instalación de Everything **en ejecución**, y la instalación visible es **x86** (instalación x86 estándar, proceso `Everything`). El escenario de bitness mixta (servidor x64 ↔ app 32 bits) es real para este usuario, no hipotético.
 - Consulta local al registro (Uninstall HKLM/HKCU): **no se encontró entrada de Everything** — la detección de "instalado" por registro no está confirmada (ver Validaciones).
 
 ## 1. Distribución de la DLL

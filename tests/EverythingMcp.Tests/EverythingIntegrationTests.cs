@@ -12,7 +12,7 @@ namespace EverythingMcp.Tests;
 [Collection("EverythingNative")]
 public class EverythingIntegrationTests
 {
-    private const string NotesPath = @"D:\TEMP\Windows\opencode\p1-notes.txt";
+    private static string NotesPath => Path.Combine(Path.GetTempPath(), "everything-mcp-p1-notes.txt");
 
     private static EverythingClient? ReachableClient()
     {
