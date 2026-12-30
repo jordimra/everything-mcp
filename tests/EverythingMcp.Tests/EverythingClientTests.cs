@@ -69,6 +69,28 @@ public class EverythingClientTests
         Assert.Contains("not running", ex.Message, StringComparison.OrdinalIgnoreCase);
     }
 
+    [Theory]
+    [InlineData(-1L, null)]     // SDK sentinel "no size" -> unavailable
+    [InlineData(0L, 0L)]        // real zero preserved
+    [InlineData(1234L, 1234L)]  // real size preserved
+    public void Search_SizeSentinel_MappedToUnavailable(long nativeSize, long? expected)
+    {
+        var fake = new RecordingNativeFake
+        {
+            ResultCount = 1,
+            TotalResults = 1,
+            ResultSize = nativeSize,
+        };
+        var client = new EverythingClient(fake);
+
+        var result = client.Search(
+            new SearchRequest { Query = "x", Fields = new[] { MetadataField.Size } },
+            CancellationToken.None);
+
+        var item = Assert.Single(result.Items);
+        Assert.Equal(expected, item.Size);
+    }
+
     [Fact]
     public async Task Search_ConcurrentCalls_DoNotInterleave()
     {

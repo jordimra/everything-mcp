@@ -175,6 +175,37 @@ public class EverythingSearchToolTests
     }
 
     [Fact]
+    public void Search_UnavailableSize_IsOmittedFromJson()
+    {
+        var (tool, fake, _) = CreateTool();
+        fake.ResultCount = 1;
+        fake.TotalResults = 1;
+        fake.ResultSize = -1; // Everything sentinel for folders/volumes
+
+        string json = tool.Search(query: "a", fields: "size");
+
+        using var doc = Parse(json);
+        JsonElement item = doc.RootElement.GetProperty("items")[0];
+        Assert.False(item.TryGetProperty("size", out _));
+    }
+
+    [Fact]
+    public void Search_ZeroSize_IsPreservedInJson()
+    {
+        var (tool, fake, _) = CreateTool();
+        fake.ResultCount = 1;
+        fake.TotalResults = 1;
+        fake.ResultSize = 0;
+
+        string json = tool.Search(query: "a", fields: "size");
+
+        using var doc = Parse(json);
+        JsonElement item = doc.RootElement.GetProperty("items")[0];
+        Assert.True(item.TryGetProperty("size", out JsonElement size));
+        Assert.Equal(0, size.GetInt64());
+    }
+
+    [Fact]
     public void Search_SlowOperation_ReturnsTimeoutWithoutBlocking()
     {
         var fake = new RecordingNativeFake

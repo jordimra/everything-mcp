@@ -127,8 +127,12 @@ public sealed class EverythingClient : IEverythingClient
                 item.Extension = string.IsNullOrEmpty(extension) ? null : extension;
             }
 
+            // The SDK reports negative sizes as Everything's "no size" sentinel
+            // (folders/volumes): map it to unavailable (spec: result-metadata).
+            // A real zero size is preserved.
             if (request.Fields.Contains(MetadataField.Size) &&
-                _native.TryGetResultSize(index, out long size))
+                _native.TryGetResultSize(index, out long size) &&
+                size >= 0)
             {
                 item.Size = size;
             }
