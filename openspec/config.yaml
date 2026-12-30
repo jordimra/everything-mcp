@@ -1,6 +1,6 @@
 schema: spec-driven
 version: 0.0.1
-build: 20261230112335
+build: 20261230112806
 
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
@@ -16,6 +16,9 @@ context: |
   Empaquetado aprobado (2026-12-30): DLL del wrapper obtenida en build del SDK oficial de
   voidtools (C1, fuente principal), LICENSES.txt incluido, detección por sonda IPC + best-effort,
   publish win-x64 único; detalle en openspec/changes/archive/2026-12-30-select-sdk-packaging-detection/design.md.
+  Compatibilidad Everything aprobada (2026-12-30): mínimo 1.4.1, objetivo/recomendada 1.4.1.1032 x64,
+  implementación única sobre SDK v2 (estrategia A), >= 1.5 = rechazo informativo, GetTargetMachine
+  best-effort en la sonda; detalle en openspec/changes/archive/2026-12-30-select-everything-version-compat/design.md.
   Prohibidas las operaciones destructivas sobre archivos.
 
 # Per-artifact rules (optional)
