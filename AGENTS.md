@@ -2,8 +2,9 @@
 
 ## Estado del repositorio
 
-- Proyecto greenfield en fase de **análisis e inicialización**: aún no hay código del servidor ni tests.
-- Esqueleto: `openspec/config.yaml` (schema `spec-driven`, contexto de decisiones y versionado), `.gitignore` y `sdk/` (ver sección siguiente).
+- **Implementación MVP completa** (change archivado en `openspec/changes/archive/2026-12-30-implement-everything-mcp-server`): solución .NET con tres proyectos — `src/EverythingMcp.Integration` (P/Invoke del SDK v2, fachada serializada, detección/sonda, modelos), `src/EverythingMcp.Server` (host MCP stdio, herramientas `search`/`index_info`, logging a stderr) y `tests/EverythingMcp.Tests` (unitarias + integración con Everything real + e2e stdio). Specs principales en `openspec/specs/` (file-search, result-metadata, index-info, server-runtime).
+- Build/publish: `build.ps1` (C1: descarga del SDK oficial cacheada, publish NativeAOT win-x64, aprovisionado de `Everything64.dll`, `LICENSES.txt`, sin pdb). Paquete en `artifacts\publish`.
+- Esqueleto: `openspec/config.yaml` (schema `spec-driven`, contexto de decisiones y versionado), `.gitignore`, `README.md` y `sdk/` (ver sección siguiente).
 - OpenSpec CLI disponible; `openspec list` muestra los cambios activos (actualmente ninguno).
 
 ## Propósito del proyecto
@@ -38,13 +39,14 @@ Servidor **MCP para Everything (voidtools)**, el buscador de archivos de Windows
 
 - (ninguna: todas las decisiones previas a la implementación están adoptadas)
 
-## Para el próximo change (implementación)
+## Validaciones pendientes tras la implementación (referencia)
 
-- Recoger las validaciones pendientes de `openspec/changes/archive/2026-12-30-select-mcp-server-runtime/design.md`: emparejamiento de arquitectura proceso/DLL (bitness del IPC), manejo de `EVERYTHING_ERROR_IPC` con mensaje accionable, compatibilidad Everything 1.4 vs 1.5 alpha y empaquetado de las DLL no versionadas.
-- Recoger las validaciones pendientes de `openspec/changes/archive/2026-12-30-select-mcp-transport/design.md`: V1 concurrencia multi-proceso del IPC con Everything, V2 concurrencia in-process (lock/cola de la capa de integración), V3 arranque del ejecutable vs timeout de conexión del cliente, V4 compatibilidad Everything 1.5 alpha.
-- Recoger las validaciones pendientes de `openspec/changes/archive/2026-12-30-select-sdk-packaging-detection/design.md`: P1 bitness mixta x64↔x86, P2 DLL nativa en .NET 10 según publish strategy, P3 URL oficial del SDK (**crítica**: C1 es la fuente principal de la DLL), P4 detección de instalación (procesos/registro/modo servicio), P5 Everything 1.5 alpha.
-- Recoger las pruebas necesarias de `openspec/changes/archive/2026-12-30-select-everything-version-compat/design.md`: T1 sonda sobre entorno local (cubre P1 y retorno fallido de IPC), T2 suite funcional 1.4.1.x, T3 build mínimo (~859), T4 rechazo de versiones con mocks, T5 Everything 1.5 (opcional); y la validación P3 vinculada (la descarga C1 debe incluir el SDK v2).
-- Recoger las validaciones de `openspec/changes/archive/2026-12-30-select-publish-strategy/design.md`: **V-P1 spike AOT bloqueante** (esqueleto MCP + P/Invoke con `PublishAot` win-x64, cero avisos, `initialize` correcto), V-P2 medición real (tamaño/arranque/memoria vs timeout de cliente), V-P3 resolución de `Everything64.dll` bajo AOT, V-P4 plan B self-contained single-file sin trimming si el spike falla, V-P5 build `net10.0` con SDK 11 local; heredadas vigentes: P1 bitness mixta, P3 URL oficial C1, P4 detección de instalación.
+Las validaciones automáticas quedaron cubiertas por las pruebas y mediciones del change archivado `openspec/changes/archive/2026-12-30-implement-everything-mcp-server` (T1, T2, T4, V1, V2, V3/V-P2, V-P3, V-P5, P3 — ver hallazgos en su `design.md`). Pendientes manuales/opcionales:
+
+- T3: suite funcional contra un build 1.4.1 < 859 (requiere instalar un build antiguo de Everything — acción del usuario).
+- T5/P5: comportamiento contra Everything 1.5.x (opcional; evidencia de wm-IPC no oficial).
+- P4: modo servicio de Everything y nombres de proceso/ejecutable reales para la detección best-effort.
+- P1 opcional: bitness mixta forzada (parar la instancia x64 — acción del usuario; resultado parcial en el `design.md` del change archivado).
 
 ## Criterios de diseño acordados
 

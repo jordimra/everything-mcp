@@ -6,6 +6,8 @@ bin/
 obj/
 artifacts/
 TestResults/
+*.obj
+*.exp
 *.user
 *.suo
 

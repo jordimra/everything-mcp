@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\EverythingMcp.Integration\EverythingMcp.Integration.csproj" />
+    <ProjectReference Include="..\..\src\EverythingMcp.Server\EverythingMcp.Server.csproj" />
+  </ItemGroup>
+
+  <!-- Dev convenience: use the vendored SDK wrapper for integration smoke tests
+       when present (sdk/ is not versioned). Distribution provisioning is task 9.1 (C1). -->
+  <ItemGroup Condition="Exists('..\..\sdk\dll\Everything64.dll')">
+    <None Include="..\..\sdk\dll\Everything64.dll" Link="Everything64.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

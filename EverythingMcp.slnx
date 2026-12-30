@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/EverythingMcp.Integration/EverythingMcp.Integration.csproj" />
+    <Project Path="src/EverythingMcp.Server/EverythingMcp.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/EverythingMcp.Tests/EverythingMcp.Tests.csproj" />
+  </Folder>
+</Solution>
